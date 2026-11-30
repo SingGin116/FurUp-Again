@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-11-29",
+    "lastUpdated": "2026-11-30",
     "source": "FEC·兽展日历 (furrycons.cn) 自动同步"
   },
   "meetups": [
@@ -658,6 +658,22 @@
       "district": null,
       "website": "https://www.furrycons.cn/event/m8tqri9",
       "place": "银沙滩美墅御苑",
+      "source": "fec"
+    },
+    {
+      "id": "ta33dvx",
+      "name": "渝此一聚",
+      "theme": "冬",
+      "date": "2026-12-12",
+      "duration_days": 1,
+      "city": "重庆",
+      "province": "重庆",
+      "qq_group": "1032153930",
+      "logo": "./data/meetup_logos/ta33dvx.webp",
+      "country": "China",
+      "district": null,
+      "website": "https://www.furrycons.cn/event/ta33dvx",
+      "place": "长安码头",
       "source": "fec"
     },
     {

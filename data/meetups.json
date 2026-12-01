@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-11-30",
+    "lastUpdated": "2026-12-02",
     "source": "FEC·兽展日历 (furrycons.cn) 自动同步"
   },
   "meetups": [
@@ -853,22 +853,6 @@
       "source": "fec"
     },
     {
-      "id": "esqxnh0",
-      "name": "野狼祭",
-      "theme": "第一届",
-      "date": "2027-01-16",
-      "duration_days": 1,
-      "city": "台北",
-      "province": "台湾",
-      "qq_group": null,
-      "logo": "./data/meetup_logos/esqxnh0.webp",
-      "country": "China",
-      "district": null,
-      "website": "https://www.furrycons.cn/event/esqxnh0",
-      "place": "龍山文創基地",
-      "source": "fec"
-    },
-    {
       "id": "qpjpx6h",
       "name": "东一聚",
       "theme": "东方御龙",
@@ -882,6 +866,22 @@
       "district": null,
       "website": "https://www.furrycons.cn/event/qpjpx6h",
       "place": null,
+      "source": "fec"
+    },
+    {
+      "id": "esqxnh0",
+      "name": "野狼祭",
+      "theme": "第一届",
+      "date": "2027-01-16",
+      "duration_days": 1,
+      "city": "台北",
+      "province": "台湾",
+      "qq_group": null,
+      "logo": "./data/meetup_logos/esqxnh0.webp",
+      "country": "China",
+      "district": null,
+      "website": "https://www.furrycons.cn/event/esqxnh0",
+      "place": "龍山文創基地",
       "source": "fec"
     },
     {
@@ -1125,22 +1125,6 @@
       "source": "fec"
     },
     {
-      "id": "dye2sdc",
-      "name": "麦兽聚",
-      "theme": "春遇绮境",
-      "date": "2027-02-13",
-      "duration_days": 3,
-      "city": "广州",
-      "province": "广东",
-      "qq_group": "339517545",
-      "logo": "./data/meetup_logos/dye2sdc.webp",
-      "country": "China",
-      "district": null,
-      "website": "https://www.furrycons.cn/event/dye2sdc",
-      "place": "格芮酒店",
-      "source": "fec"
-    },
-    {
       "id": "9tmls3h",
       "name": "缘启兽集",
       "theme": "春语灯会",
@@ -1202,6 +1186,22 @@
       "district": null,
       "website": "https://www.furrycons.cn/event/4z3f8v1",
       "place": "武汉万达瑞华酒店",
+      "source": "fec"
+    },
+    {
+      "id": "dye2sdc",
+      "name": "麦兽聚",
+      "theme": "春遇绮境",
+      "date": "2027-03-19",
+      "duration_days": 3,
+      "city": "广州",
+      "province": "广东",
+      "qq_group": "339517545",
+      "logo": "./data/meetup_logos/dye2sdc.webp",
+      "country": "China",
+      "district": null,
+      "website": "https://www.furrycons.cn/event/dye2sdc",
+      "place": "格芮酒店",
       "source": "fec"
     },
     {

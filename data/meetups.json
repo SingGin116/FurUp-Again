@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-04",
+    "lastUpdated": "2026-12-05",
     "source": "FEC·兽展日历 (furrycons.cn) 自动同步"
   },
   "meetups": [
@@ -1285,6 +1285,22 @@
       "source": "fec"
     },
     {
+      "id": "m95thx2",
+      "name": "福瑞风暴",
+      "theme": "山海赴约",
+      "date": "2027-08-06",
+      "duration_days": 3,
+      "city": "义乌",
+      "province": "浙江",
+      "qq_group": "1063647453",
+      "logo": "./data/meetup_logos/m95thx2.webp",
+      "country": "China",
+      "district": null,
+      "website": "https://www.furrycons.cn/event/m95thx2",
+      "place": "义乌万豪酒店",
+      "source": "fec"
+    },
+    {
       "id": "0t4670k",
       "name": "Furban Jungle",
       "theme": "街頭生活",
@@ -1298,22 +1314,6 @@
       "district": null,
       "website": "https://www.furrycons.cn/event/0t4670k",
       "place": "香港逸东酒店",
-      "source": "fec"
-    },
-    {
-      "id": "m95thx2",
-      "name": "福瑞风暴",
-      "theme": "山海赴约",
-      "date": "2027-08-27",
-      "duration_days": 3,
-      "city": "义乌",
-      "province": "浙江",
-      "qq_group": "1063647453",
-      "logo": "./data/meetup_logos/m95thx2.webp",
-      "country": "China",
-      "district": null,
-      "website": "https://www.furrycons.cn/event/m95thx2",
-      "place": "义乌万豪酒店",
       "source": "fec"
     },
     {

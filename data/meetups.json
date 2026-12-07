@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-06",
+    "lastUpdated": "2026-12-07",
     "source": "FEC·兽展日历 (furrycons.cn) 自动同步"
   },
   "meetups": [
@@ -1125,6 +1125,22 @@
       "source": "fec"
     },
     {
+      "id": "frud1ax",
+      "name": "垣兽汇",
+      "theme": "浮风域·垣兽汇（第九届）",
+      "date": "2027-02-15",
+      "duration_days": 3,
+      "city": "张家口",
+      "province": "河北",
+      "qq_group": "1044583008",
+      "logo": "./data/meetup_logos/frud1ax.webp",
+      "country": "China",
+      "district": null,
+      "website": "https://www.furrycons.cn/event/frud1ax",
+      "place": null,
+      "source": "fec"
+    },
+    {
       "id": "9tmls3h",
       "name": "缘启兽集",
       "theme": "春语灯会",
@@ -1202,6 +1218,22 @@
       "district": null,
       "website": "https://www.furrycons.cn/event/dye2sdc",
       "place": "格芮酒店",
+      "source": "fec"
+    },
+    {
+      "id": "0e1ty7j",
+      "name": "狂想兽生",
+      "theme": "三十三克公义",
+      "date": "2027-05-01",
+      "duration_days": 3,
+      "city": "大连",
+      "province": "辽宁",
+      "qq_group": "954678306",
+      "logo": "./data/meetup_logos/0e1ty7j.webp",
+      "country": "China",
+      "district": null,
+      "website": "https://www.furrycons.cn/event/0e1ty7j",
+      "place": "大连良运大酒店",
       "source": "fec"
     },
     {

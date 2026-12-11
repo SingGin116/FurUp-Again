@@ -1,4 +1,4 @@
-import { baseMixin } from "./modules/base.js?v=ff631d9";
+import { baseMixin } from "./modules/base.js?v=ff631da";
 import { birthdaysMixin } from "./modules/birthdays.js?v=ff631d2";
 import { cardsMixin } from "./modules/cards.js?v=ff631d2";
 import { chartMixin } from "./modules/chart.js?v=ff631d2";

@@ -4,6 +4,13 @@ import { loadSecureData } from "../utils/dataLoader.js";
 
 const LANGUAGE_CYCLE = ["zh-CN", "zh-Hant", "en-US", "ja-JP"];
 
+// Progressive shards: first shard renders immediately, the rest hydrate in background.
+// Any failure falls back to the monolithic users.json so the page never goes blank.
+const SHARDS_INDEX_URL = "./data/shards/index.json";
+function shardUrl(i) {
+  return `./data/shards/creators_${String(i).padStart(2, "0")}.json`;
+}
+
 
 function getInitialLang() {
   try {
@@ -269,55 +276,83 @@ export const baseMixin = {
         });
       }
     },
+    normalizeUserRows(rows) {
+      return (rows || []).map((user) => ({
+        ...user,
+        followers: user.followers ?? null,
+        likes: user.likes ?? null,
+        playCount: user.playCount ?? null,
+        diff7d: user.diff7d ?? null,
+        // Do not rewrite .jpg to .webp: those files do not exist on the Bili CDN (all 404).
+        // Avatar size optimization is done by getAvatarUrl appending @144w_144h.webp.
+        avatar: user.avatar || null,
+      }));
+    },
+
+    async loadFirstShard() {
+      const index = await loadSecureData(SHARDS_INDEX_URL, { cache: "no-store" });
+      if (!index || !Number.isInteger(index.count) || index.count < 1) {
+        throw new Error("invalid shard index");
+      }
+      const first = await loadSecureData(shardUrl(0), { cache: "no-store" });
+      if (!Array.isArray(first.users)) throw new Error("invalid first shard");
+      return { index, users: first.users, meta: first.meta || {} };
+    },
+
+    async hydrateRemainingShards(index) {
+      for (let i = 1; i < index.count; i++) {
+        try {
+          const shard = await loadSecureData(shardUrl(i), { cache: "no-store" });
+          const rows = this.normalizeUserRows(shard.users);
+          if (!rows.length) continue;
+          this.users = [...this.users, ...rows];
+          this.precomputeBirthdays();
+        } catch (err) {
+          console.warn("[shards] shard " + i + " failed, full-load fallback", err);
+          await this.fallbackFullLoad();
+          return;
+        }
+      }
+      this.setCachedLastUpdated(index.lastUpdated);
+      if (this.activeModule === "chart") this.renderFansChart();
+    },
+
+    async fallbackFullLoad() {
+      const data = await loadSecureData(USERS_URL);
+      this.users = this.normalizeUserRows(data.users);
+      if (this.shuffleOnLoad) this.shuffleUsers();
+      this.precomputeBirthdays();
+      const rawUpdated = data.meta?.lastUpdated || null;
+      this.lastUpdated = rawUpdated ? rawUpdated.slice(0, 10) : null;
+      this.totalCreators = this.users.length;
+      this.setCachedLastUpdated(data.meta?.lastUpdated);
+      if (this.activeModule === "chart") this.renderFansChart();
+    },
+
     async init() {
       this.loading = true;
+      let shardIndex = null;
       try {
         await this.checkLogo();
 
-        
-        const cachedLastUpdated = this.getCachedLastUpdated();
-        const shouldReload = await this.checkForUpdates(cachedLastUpdated);
-
         let data;
-        if (shouldReload) {
-          
+        try {
+          const first = await this.loadFirstShard();
+          shardIndex = first.index;
+          data = { users: first.users, meta: first.meta };
+        } catch (err) {
+          console.warn("[shards] first shard unavailable, full-load fallback", err);
           data = await loadSecureData(USERS_URL);
-          this.setCachedLastUpdated(data.meta?.lastUpdated);
-        } else {
-          
-          const cached = this.getCachedUsers();
-          if (cached) {
-            data = cached;
-          } else {
-            
-            data = await loadSecureData(USERS_URL);
-            this.setCachedLastUpdated(data.meta?.lastUpdated);
-          }
         }
+        this.setCachedLastUpdated(data.meta?.lastUpdated || shardIndex?.lastUpdated);
 
-        this.users = (data.users || []).map((user) => ({
-          ...user,
-          followers: user.followers ?? null,
-          likes: user.likes ?? null,
-          playCount: user.playCount ?? null,
-          diff7d: user.diff7d ?? null,
-          
-          // 注意：不要把 .jpg 改写成 .webp——B 站 CDN 上没有这些 webp 文件（全部 404），
-          // 原 .jpg 链接才是有效的；头像体积优化由 getAvatarUrl 追加 @144w_144h.webp 参数完成
-          avatar: user.avatar || null,
-        }));
-
-        
-        
-        
-
-        if (this.shuffleOnLoad) {
-          this.shuffleUsers();
-        }
+        this.users = this.normalizeUserRows(data.users);
+        if (this.shuffleOnLoad) this.shuffleUsers();
         this.precomputeBirthdays();
-        const rawUpdated = data.meta?.lastUpdated || null;
+        const rawUpdated = data.meta?.lastUpdated || shardIndex?.lastUpdated || null;
         this.lastUpdated = rawUpdated ? rawUpdated.slice(0, 10) : null;
-        this.totalCreators = this.users.length;
+        // Show the final total so the number does not jump while hydrating.
+        this.totalCreators = shardIndex?.totalUsers || this.users.length;
         if (typeof this.loadPreviousSnapshot === "function") {
           await this.loadPreviousSnapshot();
         }
@@ -326,15 +361,20 @@ export const baseMixin = {
         } else {
           this.pendingChartRender = true;
         }
-        
         this.loadFriendLinks();
         this.loadSiteConfig();
       } catch (err) {
         this.error = this.strings.loadFailed || "加载失败，请稍后重试";
       } finally {
         this.loading = false;
+        if (shardIndex && shardIndex.count > 1) {
+          this.hydrateRemainingShards(shardIndex).catch((err) =>
+            console.warn("[shards] hydration failed", err)
+          );
+        }
       }
     },
+
     async checkForUpdates() {
       return true;
     },

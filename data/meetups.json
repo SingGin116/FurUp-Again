@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-18",
+    "lastUpdated": "2026-12-19",
     "source": "FEC·兽展日历 (furrycons.cn) 自动同步"
   },
   "meetups": [
@@ -677,6 +677,22 @@
       "source": "fec"
     },
     {
+      "id": "mxbg0pz",
+      "name": "兽满汇",
+      "theme": "2027",
+      "date": "2026-12-18",
+      "duration_days": 1,
+      "city": "上海",
+      "province": "上海",
+      "qq_group": "1140293936",
+      "logo": "./data/meetup_logos/mxbg0pz.webp",
+      "country": "China",
+      "district": null,
+      "website": "https://www.furrycons.cn/event/mxbg0pz",
+      "place": null,
+      "source": "fec"
+    },
+    {
       "id": "30zwstn",
       "name": "极兽聚",
       "theme": "冬兽聚2026",
@@ -1265,7 +1281,7 @@
       "country": "China",
       "district": null,
       "website": "https://www.furrycons.cn/event/il8pbvq",
-      "place": null,
+      "place": "上海虹桥绿地铂瑞酒店",
       "source": "fec"
     },
     {
@@ -1314,6 +1330,22 @@
       "district": null,
       "website": "https://www.furrycons.cn/event/lycd6aw",
       "place": null,
+      "source": "fec"
+    },
+    {
+      "id": "2eqcfvh",
+      "name": "椰兽岛",
+      "theme": "椰浪启航",
+      "date": "2027-08-01",
+      "duration_days": 1,
+      "city": "三亚",
+      "province": "海南",
+      "qq_group": "446869277",
+      "logo": "./data/meetup_logos/2eqcfvh.webp",
+      "country": "China",
+      "district": null,
+      "website": "https://www.furrycons.cn/event/2eqcfvh",
+      "place": "三亚胜意海景酒店",
       "source": "fec"
     },
     {

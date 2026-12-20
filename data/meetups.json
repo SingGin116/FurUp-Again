@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-19",
+    "lastUpdated": "2026-12-20",
     "source": "FEC·兽展日历 (furrycons.cn) 自动同步"
   },
   "meetups": [
@@ -770,6 +770,22 @@
       "district": null,
       "website": "https://www.furrycons.cn/event/jq1dj6n",
       "place": "闽江世纪金源大酒店",
+      "source": "fec"
+    },
+    {
+      "id": "h2e9hn2",
+      "name": "彭兽汇",
+      "theme": "寻梦童真",
+      "date": "2027-01-01",
+      "duration_days": 1,
+      "city": "徐州",
+      "province": "江苏",
+      "qq_group": null,
+      "logo": "./data/meetup_logos/h2e9hn2.webp",
+      "country": "China",
+      "district": null,
+      "website": "https://www.furrycons.cn/event/h2e9hn2",
+      "place": "徐州云龙万达广场",
       "source": "fec"
     },
     {

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-20",
+    "lastUpdated": "2026-12-21",
     "source": "FEC·兽展日历 (furrycons.cn) 自动同步"
   },
   "meetups": [
@@ -677,22 +677,6 @@
       "source": "fec"
     },
     {
-      "id": "mxbg0pz",
-      "name": "兽满汇",
-      "theme": "2027",
-      "date": "2026-12-18",
-      "duration_days": 1,
-      "city": "上海",
-      "province": "上海",
-      "qq_group": "1140293936",
-      "logo": "./data/meetup_logos/mxbg0pz.webp",
-      "country": "China",
-      "district": null,
-      "website": "https://www.furrycons.cn/event/mxbg0pz",
-      "place": null,
-      "source": "fec"
-    },
-    {
       "id": "30zwstn",
       "name": "极兽聚",
       "theme": "冬兽聚2026",
@@ -1250,6 +1234,22 @@
       "district": null,
       "website": "https://www.furrycons.cn/event/dye2sdc",
       "place": "格芮酒店",
+      "source": "fec"
+    },
+    {
+      "id": "mxbg0pz",
+      "name": "兽满汇",
+      "theme": "兽满汇2027",
+      "date": "2027-05-01",
+      "duration_days": 3,
+      "city": "上海",
+      "province": "上海",
+      "qq_group": "1140293936",
+      "logo": "./data/meetup_logos/mxbg0pz.webp",
+      "country": "China",
+      "district": null,
+      "website": "https://www.furrycons.cn/event/mxbg0pz",
+      "place": null,
       "source": "fec"
     },
     {

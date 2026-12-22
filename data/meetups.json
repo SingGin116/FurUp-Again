@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-21",
+    "lastUpdated": "2026-12-22",
     "source": "FEC·兽展日历 (furrycons.cn) 自动同步"
   },
   "meetups": [
@@ -1026,6 +1026,22 @@
       "district": null,
       "website": "https://www.furrycons.cn/event/cndzsak",
       "place": "江湾丽影度假别墅",
+      "source": "fec"
+    },
+    {
+      "id": "2z3kd1z",
+      "name": "萬兽吉LuckyFurry",
+      "theme": "萬兽如意",
+      "date": "2027-01-29",
+      "duration_days": 3,
+      "city": "北京",
+      "province": "北京",
+      "qq_group": "619871278",
+      "logo": "./data/meetup_logos/2z3kd1z.webp",
+      "country": "China",
+      "district": null,
+      "website": "https://www.furrycons.cn/event/2z3kd1z",
+      "place": "北京东坝万达锦华酒店",
       "source": "fec"
     },
     {

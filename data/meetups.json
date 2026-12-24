@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-23",
+    "lastUpdated": "2026-12-24",
     "source": "FEC·兽展日历 (furrycons.cn) 自动同步"
   },
   "meetups": [
@@ -1333,6 +1333,22 @@
       "source": "fec"
     },
     {
+      "id": "else6p3",
+      "name": "神都荟",
+      "theme": "大唐盛世",
+      "date": "2027-07-16",
+      "duration_days": 3,
+      "city": "郑州",
+      "province": "河南",
+      "qq_group": "258099631",
+      "logo": "./data/meetup_logos/else6p3.webp",
+      "country": "China",
+      "district": null,
+      "website": "https://www.furrycons.cn/event/else6p3",
+      "place": "郑州滨河假日酒店",
+      "source": "fec"
+    },
+    {
       "id": "71bsamx",
       "name": "落茜聚",
       "theme": "龙族试炼场",
@@ -1341,7 +1357,7 @@
       "city": "成都",
       "province": "四川",
       "qq_group": "976137749",
-      "logo": null,
+      "logo": "./data/meetup_logos/71bsamx.webp",
       "country": "China",
       "district": null,
       "website": "https://www.furrycons.cn/event/71bsamx",
@@ -1361,6 +1377,22 @@
       "country": "China",
       "district": null,
       "website": "https://www.furrycons.cn/event/lycd6aw",
+      "place": null,
+      "source": "fec"
+    },
+    {
+      "id": "g1puxhy",
+      "name": "兽星航Furiverse",
+      "theme": "舰内异变",
+      "date": "2027-07-23",
+      "duration_days": 3,
+      "city": "广州",
+      "province": "广东",
+      "qq_group": "722988402",
+      "logo": "./data/meetup_logos/g1puxhy.webp",
+      "country": "China",
+      "district": null,
+      "website": "https://www.furrycons.cn/event/g1puxhy",
       "place": null,
       "source": "fec"
     },

@@ -53,5 +53,18 @@ jobs:
               if [ -n "$PARTS" ]; then PARTS="$PARTS + 创作者分片"; else PARTS="创作者分片"; fi
             fi
             git commit -m "数据自动更新 $(TZ=Asia/Shanghai date +%F) ($PARTS)"
-            git push
+            # 2026-12-31 曾因偶发 git push 失败导致 exit code 128。
+            # Actions 的 run 默认带 -e，裸写 git push 一旦失败就立刻退出，
+            # 所以改用 if 包住：失败时同步远程最新后最多重试 3 次。
+            for i in 1 2 3; do
+              if git push; then
+                echo "推送成功"
+                exit 0
+              fi
+              echo "::warning::第 $i 次推送失败，同步远程后重试"
+              sleep $((i * 5))
+              git pull --rebase --autostash origin main || true
+            done
+            echo "::error::推送重试 3 次仍失败"
+            exit 1
           fi
